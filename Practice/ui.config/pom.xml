@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.practice</groupId>
+        <artifactId>Practice</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>practice.ui.config</artifactId>
+    <packaging>pom</packaging>
+    <name>Practice - UI config</name>
+    <description>UI config for Practice</description>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-vault-metadata</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <mkdir dir="${project.build.directory}/vault-work/META-INF/vault"/>
+                                <mkdir dir="${project.build.directory}/vault-work/jcr_root"/>
+                                <copy todir="${project.build.directory}/vault-work/META-INF/vault">
+                                    <fileset dir="src/main/META-INF/vault"/>
+                                </copy>
+                                <copy todir="${project.build.directory}/vault-work/jcr_root" failonerror="false">
+                                    <fileset dir="src/main/content/jcr_root"/>
+                                </copy>
+                                <echo file="${project.build.directory}/vault-work/META-INF/MANIFEST.MF">Manifest-Version: 1.0
+Created-By: Maven
+</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.jackrabbit</groupId>
+                <artifactId>filevault-package-maven-plugin</artifactId>
+                <version>1.3.6</version>
+                <executions>
+                    <execution>
+                        <id>package-vault</id>
+                        <goals>
+                            <goal>package</goal>
+                        </goals>
+                        <phase>package</phase>
+                    </execution>
+                </executions>
+                <configuration>
+                    <packageType>application</packageType>
+                    <validatorsSettings>
+                        <jackrabbit-filter>
+                            <defaultSeverity>warn</defaultSeverity>
+                        </jackrabbit-filter>
+                    </validatorsSettings>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.jackrabbit</groupId>
+                <artifactId>filevault-package-maven-plugin</artifactId>
+                <extensions>true</extensions>
+                <configuration>
+                    <name>practice.ui.config</name>
+                    <group>com.practice</group>
+                    <packageType>application</packageType>
+                </configuration>
+            </plugin>
+
+
+        </plugins>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.practice</groupId>
+            <artifactId>practice.ui.apps</artifactId>
+            <version>${project.version}</version>
+            <type>zip</type>
+        </dependency>
+    </dependencies>
+</project>

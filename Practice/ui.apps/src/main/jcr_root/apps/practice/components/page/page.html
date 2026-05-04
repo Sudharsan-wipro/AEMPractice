@@ -1,0 +1,29 @@
+<!--/*Practice Project*/-->
+<html data-sly-use.page="com.adobe.cq.wcm.core.components.models.Page"
+      data-sly-use.template="core/wcm/components/commons/v1/templates.html">
+
+<head data-sly-call="${template.head @ page=page}">
+</head>
+
+
+<body class="${page.cssClassNames @ context='attribute'}">
+
+<header class="practice-header">
+    <h1>${page.title @ context='html'}</h1>
+</header>
+
+<main class="practice-main">
+    <sly data-sly-resource="${'par' @ resourceType='wcm/foundation/components/responsivegrid'}"/>
+</main>
+
+<footer class="practice-footer">
+    <p>Practice Project Footer</p>
+</footer>
+
+
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.js @ categories='practice.base'}"/>
+
+
+</body>
+</html>
