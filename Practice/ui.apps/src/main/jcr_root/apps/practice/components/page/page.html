@@ -3,8 +3,12 @@
 <html data-sly-use.page="com.adobe.cq.wcm.core.components.models.Page"
       data-sly-use.head="core/wcm/components/page/v2/page/head.html"
       data-sly-use.footer="core/wcm/components/page/v2/page/footer.html"
+      data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
       lang="${page.language}">
-<head data-sly-call="${head.head @ page=page}"></head>
+<head>
+    <sly data-sly-call="${head.head @ page=page}"></sly>
+    <sly data-sly-call="${clientlib.css @ categories='practice.base'}"></sly>
+</head>
 <body class="${page.cssClassNames @ context='attribute'}">
 <header class="practice-header">
     <h1>${page.title @ context='html'}</h1>
@@ -15,8 +19,7 @@
 <footer class="practice-footer">
     <p>Practice Project Footer</p>
 </footer>
-<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
-     data-sly-call="${clientlib.js @ categories='practice.base'}"></sly>
+<sly data-sly-call="${clientlib.js @ categories='practice.base'}"></sly>
 <sly data-sly-call="${footer.footer @ page=page}"></sly>
 </body>
 </html>

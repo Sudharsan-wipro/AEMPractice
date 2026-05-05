@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="nt:unstructured">
+    <wcm jcr:primaryType="nt:unstructured">
+        <foundation jcr:primaryType="nt:unstructured">
+            <components jcr:primaryType="nt:unstructured">
+                <responsivegrid jcr:primaryType="nt:unstructured">
+                    <default
+                            jcr:primaryType="nt:unstructured"
+                            jcr:title="Default Responsive Grid"
+                            sling:resourceType="wcm/core/components/policy/policy"
+                            components="[*]"/>
+                </responsivegrid>
+            </components>
+        </foundation>
+    </wcm>
+    <practice jcr:primaryType="nt:unstructured">
+        <components jcr:primaryType="nt:unstructured">
+            <page jcr:primaryType="nt:unstructured">
+                <default
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Practice Page Policy"
+                        sling:resourceType="wcm/core/components/policy/policy"/>
+            </page>
+        </components>
+    </practice>
+</jcr:root>

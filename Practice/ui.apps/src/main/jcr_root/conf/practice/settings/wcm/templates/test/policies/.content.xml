@@ -6,7 +6,7 @@
           jcr:primaryType="cq:Page">
     <jcr:content
             jcr:primaryType="cq:PageContent"
-            cq:policy="wcm/foundation/components/page/default"
+            cq:policy="practice/components/page/default"
             sling:resourceType="wcm/core/components/policies/mappings">
         <par
                 jcr:primaryType="nt:unstructured"
